@@ -1097,3 +1097,6 @@ By supporting multi-hop value circulation, backend-outage resilience, secure loc
 Core Design Principle
 
 “Payments should not stop just because the central ledger is temporarily unavailable.”
+
+
+
