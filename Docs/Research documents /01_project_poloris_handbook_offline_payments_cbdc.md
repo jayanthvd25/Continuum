@@ -1,4 +1,7 @@
-Project Polaris – Section 1: Key Findings
+Project Polaris 
+
+
+Section 1: Key Findings
 
 1. Core Concepts
 
@@ -15,7 +18,7 @@ Project Polaris – Section 1: Key Findings
 * Secure Elements (SE) and Trusted Execution Environments (TEE) can protect sensitive operations.
 * Cryptographic mechanisms help authenticate transactions and protect digital value.
 * Offline systems must handle synchronization, device failure, fraud and double-spending.
-* Privacy must be balanced with regulatory requirements such as AML and CFT.
+* Privacy must be balanced with regulatory requirements such as Anti money laundering and Combating the financing of Terrorism.
 
 3. Relevance to Continuum
 
@@ -37,21 +40,24 @@ Project Polaris – Section 1: Key Findings
 Key Takeaway: Continuum must be designed around secure offline transaction validation, double-spending prevention, device security and reliable synchronization.
 
 
+
 Section 2: Key Technical Concepts
 
 1. Offline Value Transfer
 
 * Digital value is transferred directly between devices without contacting a central ledger.
-* Uses local communication technologies such as NFC.
+* Uses local communication technologies such as NFC( Near field Communication : a short-range wireless technology that lets two electronic devices exchange data when brought within a few centimeters (typically 4 cm or less) of each other )
 * Enables payments during internet outages.
 * Requires local transaction validation and double-spending prevention.
 
 2. Three Modes of Offline Operation
 
-Mode	Description
-Fully Offline	Transactions happen without requiring central synchronization.
-Intermittently Offline	Devices transact offline and periodically synchronize with the central system.
-Staged Offline	Payment instructions are exchanged offline, but funds become settled after online verification.
+Mode	                                                    Description
+Fully Offline	                       Transactions happen without requiring central synchronization.
+
+Intermittently Offline	      Devices transact offline and periodically synchronize with the central system.
+
+Staged Offline	              Payment instructions are exchanged offline, but funds become settled after online verification.
 
 Continuum Decision: Intermittently Offline.
 
@@ -94,6 +100,9 @@ Relevance to Continuum
 7. Offline transaction limits.
 
 Key Takeaway: Continuum needs a secure local transaction protocol that supports payments without internet connectivity while controlling double-spending risks and enabling synchronization after reconnection.
+
+
+___
 
 Continuum – Offline Payment Architecture, Security & Design Considerations
 
