@@ -1,153 +1,198 @@
 CONTINUUM
 
-Secure Offline Digital Payment Infrastructure
+Resilient Offline Digital Payment Infrastructure
 
 Digital Payments. Without Connectivity Barriers.
 
-⸻
+1. Overview
 
-Overview
+Continuum is an offline digital payment infrastructure designed to enable digital transactions in areas with limited, unreliable or unavailable internet connectivity.
 
-Continuum is an offline digital payment infrastructure designed to enable secure peer-to-peer digital transactions in environments with limited or no internet connectivity.
+Unlike conventional digital payment systems that depend on continuous internet access, Continuum introduces a decentralized communication layer that allows nearby devices to relay encrypted payment requests to a central ledger through Bluetooth.
 
-The system aims to facilitate local transaction authorization, secure offline payment communication, and reliable transaction synchronization when internet connectivity is restored.
+The system combines peer-to-peer communication, hybrid encryption, offline transaction management and centralized validation to provide a reliable payment experience during network interruptions.
 
-Continuum explores how digital payment systems can remain accessible and reliable even in connectivity-constrained environments.
+2. Problem Statement
 
-The Problem
+Digital payment systems generally depend on continuous connectivity to communicate with centralized banking infrastructure.
 
-Digital payments have become an essential part of everyday life. However, most digital payment experiences depend heavily on internet connectivity.
+However, users in remote areas, rural regions, underground locations and areas experiencing network outages may be unable to complete digital payments.
 
-Consider a situation where someone visits a remote mountainous region, purchases something from a local shop, and attempts to pay digitally.
+Major challenges include:
 
-Despite having sufficient money, the transaction fails because there is no internet connectivity.
+* Dependency on continuous internet connectivity.
+* Payment failures during network interruptions.
+* Lack of reliable communication between offline devices and centralized servers.
+* Security risks associated with offline transaction storage.
+* Duplicate transaction submissions and replay attacks.
+* Double-spending risks during offline transactions.
 
-This highlights an important limitation of internet-dependent digital payment systems.
+3. Proposed Solution
 
-Access to digital payments should not be entirely dependent on network availability.
+Continuum introduces a Bluetooth-assisted distributed communication architecture.
 
-Our Motivation
+When a sender does not have internet connectivity, their device generates an encrypted payment packet and broadcasts it to nearby devices using Bluetooth.
 
-The idea behind Continuum originated from a real-life experience during a visit to a mountainous region.
+Nearby devices act as relay nodes. Devices without internet can temporarily store the packet, while internet-connected devices forward it to the Continuum Central Ledger.
 
-A simple purchase exposed a practical problem: an otherwise possible digital payment could not be completed because of the lack of internet connectivity.
+The Central Ledger validates the transaction, prevents duplicate processing and maintains transaction records.
 
-This experience inspired us to explore an offline-first payment infrastructure that addresses the limitations of conventional internet-dependent payment systems.
+The transaction response is subsequently delivered to the original sender through the available communication network.
 
-Proposed Solution
+4. System Architecture
 
-Continuum aims to provide a secure offline payment mechanism that allows two users to initiate and exchange payment transactions without requiring an active internet connection.
+The proposed architecture consists of four major components:
 
-When connectivity becomes available, pending transactions can be synchronized with the backend infrastructure for verification, reconciliation, and settlement simulation.
+A. Sender Device
 
-Key Objectives
+* Generates payment requests.
+* Creates unique transaction identifiers.
+* Encrypts payment information.
+* Digitally signs transaction packets.
+* Broadcasts packets to nearby devices through Bluetooth.
 
-* Enable peer-to-peer payments without active internet connectivity.
-* Implement secure offline transaction authorization.
-* Explore mechanisms to mitigate double spending.
-* Maintain transaction integrity and authenticity.
-* Synchronize pending transactions when connectivity returns.
-* Implement transaction verification and reconciliation.
-* Provide a reliable and user-friendly payment experience.
+B. Bluetooth Relay Network
 
-Core Modules
+* Discovers nearby devices.
+* Receives encrypted payment packets.
+* Forwards packets to multiple nearby devices.
+* Temporarily stores packets when internet connectivity is unavailable.
+* Does not have access to sensitive payment information.
 
-   Module	                                 Description
-Wallet Engine	              Manages simulated wallet balances and spending limits.
-Transaction Engine	          Handles payment creation and transaction processing.
-Offline Communication	      Explores QR and NFC-based device communication.
-Security Engine	Implements    cryptographic verification and transaction integrity.
-Synchronization Engine	      Synchronizes pending transactions after connectivity is restored.
-Reconciliation Engine	      Identifies duplicate, conflicting and inconsistent transactions.
-Monitoring Dashboard	      Provides transaction visibility and system monitoring.
+C. Internet Gateway
 
-Technology Stack
+* Identifies available internet connectivity.
+* Forwards encrypted payment packets to the Central Ledger.
+* Receives transaction responses.
+* Relays acknowledgements to the original sender.
 
-Component	         Technology
-Backend	              Node.js
-Framework	          Express.js
-Database	          MongoDB
-ODM	                  Mongoose
-Mobile Application	  React Native
-Local Storage	      SQLite
-Device Communication  NFC / QR
-Authentication	      JWT
-Security	          Cryptographic Digital Signatures
-Containerization	  Docker
+D. Central Ledger
 
-The technology stack is subject to refinement during development.
+* Decrypts incoming transaction packets.
+* Verifies digital signatures.
+* Validates transaction information.
+* Checks transaction expiry.
+* Prevents duplicate transaction processing.
+* Maintains transaction records and statuses.
 
-Proposed System Architecture
+5. Transaction Workflow
 
-Continuum will consist of three major components:
+1. The sender creates a payment request without requiring internet connectivity.
+2. The payment information is encrypted using hybrid encryption.
+3. The sender digitally signs the transaction packet.
+4. The encrypted packet is transmitted to multiple nearby devices through Bluetooth.
+5. Internet-connected devices forward the packet to the Central Ledger.
+6. The Central Ledger decrypts and validates the transaction.
+7. Duplicate transaction submissions are identified.
+8. Valid transactions proceed through the payment validation and settlement process.
+9. The Central Ledger generates a transaction response.
+10. The response reaches the original sender through Bluetooth relay devices.
 
-1. Mobile Layer
+6. Security Architecture
 
-* Wallet interactions.
-* Offline transaction initiation.
+Security and privacy are fundamental components of Continuum.
+
+6.1 Hybrid Encryption
+
+Continuum uses a hybrid encryption approach to protect sensitive payment information.
+
+Proposed cryptographic components:
+
+* AES-256-GCM for symmetric encryption.
+* ECC-based ECDH for secure key establishment.
+* Digital signatures for transaction authentication.
+
+The payment packet remains encrypted while travelling through relay devices.
+
+Relay devices can identify that an encrypted payment packet exists but cannot access the sender identity, receiver identity or transaction amount.
+
+6.2 Duplicate Transaction Prevention
+
+Multiple internet-connected devices may forward the same transaction packet to the Central Ledger.
+
+Continuum addresses this using unique transaction identifiers and MongoDB unique indexes.
+
+Each transaction receives a unique identifier. The Central Ledger ensures that the same transaction cannot be independently processed multiple times.
+
+6.3 Replay Attack Prevention
+
+Continuum uses:
+
+* Transaction expiry using TTL validation.
+* Persistent transaction-state tracking.
+* Unique transaction identifiers.
+* Duplicate request detection.
+
+Previously processed transactions cannot be executed again, even if a relay device retransmits an old packet.
+
+7. Offline Transaction Management
+
+Offline transactions are maintained locally until they can reach the Central Ledger.
+
+The system follows a controlled offline transaction model.
+
+Proposed controls include:
+
+* Bounded offline spending limits.
+* Maximum consecutive offline transactions.
+* Transaction expiry.
 * Local transaction storage.
-* Device-to-device communication.
+* Synchronization and reconciliation.
 
-2. Backend Layer
+Important: Offline acceptance does not represent final settlement. Transactions remain pending until successfully validated by the Central Ledger.
 
-* Transaction verification.
-* Wallet management.
-* Synchronization services.
-* Reconciliation services.
-* Application APIs.
+The offline double-spending prevention mechanism is still under design.
 
-3. Database Layer
+8. Technology Stack
 
-* User information.
-* Wallet records.
-* Transaction history.
-* Device information.
-* Synchronization metadata.
+Component	Technology
+Mobile Application	React Native
+Backend	Node.js, Express.js
+Database	MongoDB
+Database ODM	Mongoose
+Local Storage	SQLite
+Communication	Bluetooth
+Encryption	AES-256-GCM
+Key Establishment	ECC / ECDH
+Authentication	Digital Signatures
+API Communication	HTTPS
 
-Detailed architecture and design documentation will be added as development progresses.
+9. Major Objectives
 
-Security Considerations
+1. Develop a digital payment infrastructure that works during internet connectivity interruptions.
+2. Implement Bluetooth-based communication between nearby devices.
+3. Develop a secure transaction packet forwarding mechanism.
+4. Prevent duplicate transaction processing and replay attacks.
+5. Maintain transaction consistency through centralized validation and reconciliation.
+6. Explore bounded offline spending mechanisms to minimize double-spending risks.
 
-Security is a fundamental part of Continuum.
+10. Current Development Status
 
-The project will explore:
+Module	Status
+Offline payment architecture	Proposed
+Bluetooth relay communication	Proposed
+Hybrid encryption	Selected design
+Digital signatures	Selected design
+Duplicate transaction prevention	MongoDB unique index selected
+Replay protection	TTL + transaction-state validation selected
+Central Ledger	Planned
+Offline double-spending prevention	Under design
+Transaction reconciliation	Planned
 
-* Cryptographic digital signatures.
-* Transaction authenticity verification.
-* Replay attack prevention.
-* Duplicate transaction detection.
-* Offline spending limits.
-* Secure synchronization.
-* Transaction integrity.
-* Access control and authentication.
+11. Future Scope
 
-Preventing double spending across disconnected devices is a significant distributed-systems challenge and will be addressed explicitly during system design.
+* Multi-hop Bluetooth relay networking.
+* Improved gateway discovery and selection.
+* Secure offline spending authorization.
+* Advanced double-spending prevention.
+* Distributed transaction verification.
+* Integration with existing digital payment infrastructure.
+* Scalability across larger peer-to-peer networks.
 
-Project Status
+12. Vision
 
-🚧 Currently in Development
+Continuum aims to make digital payments resilient to connectivity interruptions.
 
-The project is currently in its initial planning and architecture phase.
+By combining decentralized communication with centralized transaction validation, the project explores a future where users do not necessarily need direct internet access to initiate a digital payment.
 
-Project Scope
-
-Continuum is an educational software engineering prototype using simulated funds.
-
-It is not an official UPI implementation and does not currently connect to real bank accounts or payment settlement networks.
-
-Future Scope
-
-* Improved offline transaction protocols.
-* Secure device-to-device communication.
-* Enhanced fraud detection.
-* Advanced transaction reconciliation.
-* Scalability and performance optimization.
-* Exploration of trusted hardware-based security.
-
-Vision
-
-To explore a future where digital transactions remain accessible, reliable and secure regardless of internet connectivity.
-
-⸻
-
-Continuum — Digital Payments. Without Connectivity Barriers.
+CONTINUUM — Keeping Payments Moving, Even When Connectivity Doesn’t.
